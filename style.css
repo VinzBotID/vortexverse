@@ -1,84 +1,56 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
-/* ============ TEMA MEWAH ============ */
+/* ============ TEMA KOMIK ============ */
 :root,
 [data-theme="dark"] {
-  --bg-1: #0a0a0f;
-  --bg-2: #12121c;
-  --card: rgba(20, 20, 30, 0.72);
-  --card-solid: #14141e;
-  --line: rgba(212, 175, 110, 0.18);
-  --line-strong: rgba(212, 175, 110, 0.4);
-  --text: #f2ede4;
-  --muted: #8f8a80;
-  --gold: #d4af6e;
-  --gold-2: #f0d9a8;
-  --gold-deep: #a8843f;
-  --link-bg: rgba(255, 255, 255, 0.035);
-  --link-border: rgba(212, 175, 110, 0.16);
-  --link-hover: rgba(212, 175, 110, 0.07);
-  --shadow: rgba(0, 0, 0, 0.65);
-  --glow: rgba(212, 175, 110, 0.25);
+  --bg: #1a1a2e;
+  --bg-dot: #2a2a44;
+  --card: #23233d;
+  --ink: #0a0a14;
+  --text: #fff8e7;
+  --muted: #b8b8d0;
+  --yellow: #ffd93d;
+  --red: #ff4757;
+  --blue: #4dabf7;
+  --cyan: #22d3ee;
+  --green: #51cf66;
+  --purple: #9775fa;
+  --pink: #ff6b9d;
+  --shadow-color: #0a0a14;
 }
 
 [data-theme="light"] {
-  --bg-1: #f4efe6;
-  --bg-2: #e8dfcc;
-  --card: rgba(255, 253, 248, 0.88);
-  --card-solid: #fffdf8;
-  --line: rgba(120, 90, 40, 0.18);
-  --line-strong: rgba(120, 90, 40, 0.4);
-  --text: #241d12;
-  --muted: #7a6e58;
-  --gold: #a8843f;
-  --gold-2: #c9a55e;
-  --gold-deep: #7d5f28;
-  --link-bg: rgba(255, 255, 255, 0.85);
-  --link-border: rgba(120, 90, 40, 0.16);
-  --link-hover: rgba(168, 132, 63, 0.08);
-  --shadow: rgba(80, 60, 20, 0.12);
-  --glow: rgba(168, 132, 63, 0.22);
+  --bg: #fff8e7;
+  --bg-dot: #ffe8a3;
+  --card: #ffffff;
+  --ink: #0a0a14;
+  --text: #0a0a14;
+  --muted: #5a5a70;
+  --yellow: #ffb800;
+  --red: #ff4757;
+  --blue: #1c7ed6;
+  --cyan: #0ea5c9;
+  --green: #2f9e44;
+  --purple: #7048e8;
+  --pink: #e64980;
+  --shadow-color: #0a0a14;
 }
 
 html, body { min-height: 100%; }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  background: var(--bg-1);
+  font-family: "Arial Black", "Helvetica Neue", Impact, sans-serif;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle, var(--bg-dot) 1.5px, transparent 1.5px);
+  background-size: 20px 20px;
   color: var(--text);
   padding: 40px 16px 60px;
-  transition: background .45s ease, color .45s ease;
+  transition: background-color .35s ease, color .35s ease;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
 }
 
-/* Background mewah: gold glow + vignette */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(ellipse at 50% -10%, rgba(212, 175, 110, 0.15) 0%, transparent 55%),
-    radial-gradient(ellipse at 0% 100%, rgba(212, 175, 110, 0.05) 0%, transparent 50%),
-    radial-gradient(ellipse at 100% 50%, rgba(140, 120, 200, 0.06) 0%, transparent 50%),
-    linear-gradient(180deg, var(--bg-2) 0%, var(--bg-1) 100%);
-  transition: background .45s ease;
-}
-
-/* Grain texture halus (kesan film/luxury) */
-body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  opacity: 0.06;
-  pointer-events: none;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-  mix-blend-mode: overlay;
-}
-
-/* ============ PAGE WRAP — FIX CARD KEPOTONG ============ */
+/* ============ PAGE WRAP ============ */
 .page-wrap {
   width: 100%;
   max-width: 460px;
@@ -94,116 +66,100 @@ body::after {
   position: relative;
   width: 100%;
   background: var(--card);
-  backdrop-filter: blur(24px) saturate(140%);
-  -webkit-backdrop-filter: blur(24px) saturate(140%);
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  padding: 52px 28px 32px;
+  border: 4px solid var(--ink);
+  border-radius: 0;
+  padding: 52px 24px 28px;
   text-align: center;
   box-shadow:
-    0 30px 80px var(--shadow),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  transition: background .45s ease, border-color .45s ease, box-shadow .45s ease;
+    8px 8px 0 var(--ink),
+    12px 12px 0 var(--yellow);
+  transition: background .35s ease, box-shadow .35s ease;
 }
 
-/* Garis emas tipis di atas card */
-.card::before {
-  content: "";
+/* Bintang dekorasi */
+.card::before,
+.card::after {
+  content: "★";
   position: absolute;
-  top: 0;
-  left: 20%;
-  right: 20%;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, var(--gold), transparent);
-  opacity: 0.7;
+  color: var(--yellow);
+  font-size: 1.4rem;
+  line-height: 1;
+  text-shadow: 2px 2px 0 var(--ink);
 }
+.card::before { top: 12px; left: 16px; transform: rotate(-15deg); }
+.card::after  { top: 12px; right: 56px; transform: rotate(20deg); color: var(--pink); }
 
-/* ============ TOGGLE TEMA ============ */
+/* ============ TOGGLE ============ */
 .theme-toggle {
   position: absolute;
-  top: 18px;
-  right: 18px;
-  width: 40px;
-  height: 40px;
+  top: 14px;
+  right: 14px;
+  width: 42px;
+  height: 42px;
   display: flex;
   align-items: center;
   justify-content: center;
-  background: var(--link-bg);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  color: var(--muted);
+  background: var(--yellow);
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  color: var(--ink);
   cursor: pointer;
-  transition: color .25s ease, border-color .25s ease, transform .35s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 3px 3px 0 var(--ink);
+  transition: transform .15s ease, box-shadow .15s ease;
+  z-index: 2;
 }
-.theme-toggle:hover {
-  color: var(--gold);
-  border-color: var(--gold);
-  transform: rotate(20deg) scale(1.05);
-}
+.theme-toggle:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+.theme-toggle:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
 .theme-toggle .icon-sun { display: none; }
 [data-theme="light"] .theme-toggle .icon-sun { display: block; }
 [data-theme="light"] .theme-toggle .icon-moon { display: none; }
 
 /* ============ AVATAR ============ */
 .avatar-wrap {
-  position: relative;
-  width: 116px;
-  height: 116px;
-  margin: 0 auto 22px;
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 20px;
+  border: 4px solid var(--ink);
   border-radius: 50%;
-  padding: 2px;
-  background: conic-gradient(from 0deg, var(--gold-deep), var(--gold-2), var(--gold), var(--gold-deep));
-  box-shadow:
-    0 0 0 1px rgba(212, 175, 110, 0.2),
-    0 10px 40px rgba(212, 175, 110, 0.28);
-  animation: spin 14s linear infinite;
+  overflow: hidden;
+  box-shadow: 5px 5px 0 var(--ink);
+  background: var(--yellow);
 }
-@keyframes spin { to { transform: rotate(360deg); } }
-
-.avatar-wrap::after {
-  content: "";
-  position: absolute;
-  inset: -8px;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--glow) 0%, transparent 70%);
-  z-index: -1;
-  animation: pulseGlow 3s ease-in-out infinite;
-}
-@keyframes pulseGlow {
-  0%, 100% { opacity: 0.6; transform: scale(1); }
-  50%      { opacity: 1; transform: scale(1.08); }
-}
-
 .avatar {
   width: 100%;
   height: 100%;
-  border-radius: 50%;
   object-fit: cover;
   display: block;
-  border: 4px solid var(--card-solid);
-  animation: spin-reverse 14s linear infinite;
-  transition: border-color .45s ease;
 }
-@keyframes spin-reverse { to { transform: rotate(-360deg); } }
 
 /* ============ JUDUL ============ */
 h1 {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.7rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  margin-bottom: 8px;
-  background: linear-gradient(135deg, var(--text) 30%, var(--gold-2) 70%, var(--gold));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  font-family: "Arial Black", Impact, sans-serif;
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  color: var(--yellow);
+  text-shadow:
+    -3px -3px 0 var(--ink),
+     3px -3px 0 var(--ink),
+    -3px  3px 0 var(--ink),
+     3px  3px 0 var(--ink),
+     5px  5px 0 var(--ink);
+  margin-bottom: 10px;
+  line-height: 1.1;
 }
+
 .bio {
-  font-size: 0.9rem;
+  font-family: Arial, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
   color: var(--muted);
-  margin-bottom: 32px;
-  line-height: 1.55;
-  letter-spacing: 0.01em;
+  margin-bottom: 30px;
+  line-height: 1.5;
+  padding: 8px 12px;
+  background: var(--bg);
+  border: 2px dashed var(--ink);
+  display: inline-block;
 }
 
 /* ============ LINKS ============ */
@@ -218,72 +174,47 @@ h1 {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 14px 18px;
+  padding: 14px 16px;
   min-height: 66px;
-  background: var(--link-bg);
-  color: var(--text);
+  background: #fff;
+  color: var(--ink);
   text-decoration: none;
-  border: 1px solid var(--link-border);
-  border-radius: 14px;
-  transition:
-    transform .3s cubic-bezier(0.34,1.56,0.64,1),
-    background .3s ease,
-    border-color .3s ease,
-    box-shadow .3s ease;
+  border: 3px solid var(--ink);
+  border-radius: 0;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform .15s ease, box-shadow .15s ease;
   overflow: hidden;
 }
 
-/* Shimmer emas saat hover */
-.link::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(110deg,
-    transparent 20%,
-    rgba(212, 175, 110, 0.14) 50%,
-    transparent 80%);
-  transform: translateX(-100%);
-  transition: transform .7s ease;
-  z-index: 0;
-  pointer-events: none;
-}
-.link:hover::before { transform: translateX(100%); }
-
-.link > * { position: relative; z-index: 1; }
-
 .link:hover {
-  border-color: var(--line-strong);
-  transform: translateY(-3px) scale(1.01);
-  box-shadow:
-    0 14px 32px rgba(0,0,0,0.3),
-    0 0 0 1px var(--gold),
-    0 0 28px var(--glow);
-  background: var(--link-hover);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ink);
 }
-.link:active { transform: translateY(-1px) scale(0.99); }
+.link:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
 
 /* Kotak icon */
 .ico-box {
   width: 42px;
   height: 42px;
-  border-radius: 11px;
+  border: 3px solid var(--ink);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: transform .3s ease;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,0.15);
+  box-shadow: 2px 2px 0 var(--ink);
 }
 .ico-box svg { width: 20px; height: 20px; }
-.link:hover .ico-box { transform: scale(1.08) rotate(-4deg); }
 
-.ico-wa     { background: linear-gradient(135deg, #25d366, #128c7e); color: #fff; }
-.ico-tiktok { background: linear-gradient(135deg, #1a1a1a, #25f4ee 60%, #fe2c55); color: #fff; }
-.ico-yt     { background: linear-gradient(135deg, #ff0000, #b80000); color: #fff; }
-.ico-tools  { background: linear-gradient(135deg, var(--gold), var(--gold-deep)); color: #1a1408; }
-.ico-config { background: linear-gradient(135deg, var(--gold-2), var(--gold), var(--gold-deep)); color: #1a1408; }
+.ico-wa     { background: var(--green); color: #fff; }
+.ico-tiktok { background: var(--ink); color: #fff; }
+.ico-yt     { background: var(--red); color: #fff; }
+.ico-tools  { background: var(--blue); color: #fff; }
+.ico-config { background: var(--purple); color: #fff; }
 
-/* Teks link */
+/* Teks */
 .link-text {
   display: flex;
   flex-direction: column;
@@ -293,14 +224,18 @@ h1 {
   min-width: 0;
 }
 .link-title {
-  font-size: 0.98rem;
-  font-weight: 600;
+  font-family: "Arial Black", Impact, sans-serif;
+  font-size: 0.88rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
   line-height: 1.2;
-  letter-spacing: 0.01em;
+  color: var(--ink);
 }
 .link-sub {
-  font-size: 0.76rem;
-  color: var(--muted);
+  font-family: Arial, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #6a6a80;
   margin-top: 2px;
   line-height: 1.3;
 }
@@ -309,80 +244,82 @@ h1 {
 .chev {
   width: 18px;
   height: 18px;
-  color: var(--muted);
+  color: var(--ink);
   flex-shrink: 0;
-  transition: transform .3s ease, color .3s ease;
+  transition: transform .15s ease;
 }
-.link:hover .chev { transform: translateX(3px); color: var(--gold); }
+.link:hover .chev { transform: translateX(4px); }
 
 /* ============ BADGE HOT ============ */
 .badge {
-  font-size: 0.66rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
+  font-family: "Arial Black", Impact, sans-serif;
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
   padding: 5px 9px;
-  border-radius: 7px;
-  color: #1a0a00;
-  background: linear-gradient(135deg, var(--gold-2), var(--gold));
-  box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.2),
-    0 4px 14px rgba(212, 175, 110, 0.5);
-  animation: pulse 1.8s ease-in-out infinite;
+  color: #fff;
+  background: var(--red);
+  border: 2px solid var(--ink);
+  box-shadow: 2px 2px 0 var(--ink);
+  transform: rotate(-6deg);
   flex-shrink: 0;
+  animation: wiggle 2s ease-in-out infinite;
 }
-@keyframes pulse {
-  0%, 100% { box-shadow: 0 0 0 1px rgba(255,255,255,0.2), 0 4px 14px rgba(212, 175, 110, 0.5); }
-  50%      { box-shadow: 0 0 0 1px rgba(255,255,255,0.3), 0 4px 22px rgba(212, 175, 110, 0.9); }
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-6deg); }
+  50%      { transform: rotate(4deg) scale(1.05); }
 }
 
 .link-hot {
-  border-color: rgba(212, 175, 110, 0.5);
-  background: linear-gradient(135deg, rgba(212,175,110,0.08), rgba(168,132,63,0.03));
+  background: var(--yellow);
 }
+.link-hot .link-title { color: var(--ink); }
+.link-hot .link-sub { color: #7a5a00; }
 
 /* ============ FOOTER ============ */
 .foot {
   margin-top: 32px;
-  padding-top: 22px;
-  border-top: 1px solid var(--line);
-  transition: border-color .45s ease;
+  padding-top: 20px;
+  border-top: 3px dashed var(--ink);
 }
 .foot-main {
-  font-size: 0.8rem;
-  color: var(--muted);
+  font-family: "Arial Black", Impact, sans-serif;
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: var(--text);
   margin-bottom: 4px;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
 }
 .foot-sub {
+  font-family: Arial, sans-serif;
   font-size: 0.72rem;
+  font-weight: 700;
   color: var(--muted);
-  opacity: 0.65;
   font-style: italic;
-  letter-spacing: 0.02em;
 }
 
 /* ============ ANIMASI MASUK ============ */
 .anim {
   opacity: 0;
   transform: translateY(14px);
-  animation: fadeUp .7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: fadeUp .5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
   animation-delay: var(--d, 0s);
 }
 @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
 
 .link.anim {
-  transform: translateY(16px) scale(0.94);
-  animation: popIn .7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  transform: translateY(18px) scale(0.9) rotate(-2deg);
+  animation: popIn .55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
   animation-delay: var(--d, 0s);
 }
 @keyframes popIn {
-  0%   { opacity: 0; transform: translateY(16px) scale(0.94); }
-  70%  { opacity: 1; transform: translateY(-3px) scale(1.02); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
+  0%   { opacity: 0; transform: translateY(18px) scale(0.9) rotate(-2deg); }
+  70%  { opacity: 1; transform: translateY(-3px) scale(1.03) rotate(1deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .anim, .link.anim, .badge, .avatar-wrap, .avatar, .avatar-wrap::after {
+  .anim, .link.anim, .badge {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
@@ -392,13 +329,12 @@ h1 {
 /* ============ RESPONSIF ============ */
 @media (max-width: 400px) {
   body { padding: 28px 14px 40px; }
-  .card { padding: 46px 20px 26px; border-radius: 20px; }
-  h1 { font-size: 1.5rem; }
+  .card { padding: 48px 18px 24px; box-shadow: 6px 6px 0 var(--ink), 10px 10px 0 var(--yellow); }
+  h1 { font-size: 1.65rem; }
   .link { padding: 12px 14px; min-height: 62px; gap: 12px; }
-  .link-title { font-size: 0.92rem; }
-  .link-sub { font-size: 0.72rem; }
+  .link-title { font-size: 0.82rem; }
+  .link-sub { font-size: 0.68rem; }
   .ico-box { width: 38px; height: 38px; }
   .ico-box svg { width: 18px; height: 18px; }
-  .avatar-wrap { width: 100px; height: 100px; }
-  .page-wrap { min-height: calc(100vh - 70px); }
+  .avatar-wrap { width: 96px; height: 96px; }
 }
